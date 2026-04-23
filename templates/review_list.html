@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Reviews</h2>
+
+<table class="table table-bordered">
+<tr>
+    <th>Shot</th>
+    <th>Version</th>
+    <th>Comment</th>
+    <th>Status</th>
+    <th>Reviewer</th>
+</tr>
+
+{% for r in reviews %}
+<tr>
+    <td>{{ r.shot.shot_code }}</td>
+    <td>{{ r.version }}</td>
+    <td>{{ r.comment }}</td>
+    <td>
+        {% if r.approved %}
+            Approved
+        {% else %}
+            Rejected
+        {% endif %}
+    </td>
+    <td>{{ r.reviewer.username }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

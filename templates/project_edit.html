@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Edit Project</h2>
+
+<form method="POST">
+{% csrf_token %}
+<input name="name" value="{{ project.name }}" class="form-control mb-2">
+<input name="client" value="{{ project.client }}" class="form-control mb-2">
+<input type="date" name="start_date" value="{{ project.start_date|date:'Y-m-d' }}" class="form-control mb-2">
+<input type="date" name="due_date" value="{{ project.due_date|date:'Y-m-d' }}" class="form-control mb-2">
+<button class="btn btn-primary">Update</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Welcome, {{ request.user.username }} 👋</h1>
+<p class="text-muted">Production Tracker Dashboard</p>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h5>Total Projects</h5>
+            <h2>{{ projects_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h5>Total Shots</h5>
+            <h2>{{ shots_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h5>Pending Reviews</h5>
+            <h2>{{ reviews_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h5>Notifications</h5>
+            <h2>{{ notifications_count }}</h2>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

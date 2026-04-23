@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Shots</h2>
+    <a href="/export/shots/" class="btn btn-success">Export Excel</a>
+</div>
+
+<table class="table table-striped shadow">
+<tr>
+    <th>Shot</th>
+    <th>Project</th>
+    <th>Status</th>
+    <th>File</th>
+    <th>Notes</th>
+</tr>
+
+{% for s in shots %}
+<tr>
+    <td>{{ s.shot_code }}</td>
+    <td>{{ s.project.name }}</td>
+    <td>{{ s.status }}</td>
+    <td>
+        {% if s.upload %}
+        <a href="{{ s.upload.url }}" target="_blank">View</a>
+        <a href="/comments/{{ s.id }}/" class="btn btn-sm btn-secondary">Comments</a>
+        {% endif %}
+    </td>
+    <td>{{ s.notes }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<canvas id="statusChart" width="400" height="150"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('statusChart');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Pending', 'WIP', 'Review', 'Approved', 'Rejected'],
+        datasets: [{
+            label: 'Shots Status',
+            data: [5, 3, 2, 8, 1]
+        }]
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Review: {{ shot.shot_code }}</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<input name="version" class="form-control mb-2" placeholder="Version e.g v001">
+
+<textarea name="comment" class="form-control mb-2" placeholder="Review Comment"></textarea>
+
+<select name="approved" class="form-control mb-2">
+    <option value="true">Approved</option>
+    <option value="false">Rejected</option>
+</select>
+
+<button class="btn btn-primary">Submit Review</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Projects</h2>
+
+<table class="table table-bordered">
+<tr>
+    <th>Name</th>
+    <th>Client</th>
+    <th>Due</th>
+    <th>Action</th>
+</tr>
+
+{% for p in projects %}
+<tr>
+    <td>{{ p.name }}</td>
+    <td>{{ p.client }}</td>
+    <td>{{ p.due_date }}</td>
+    <td>
+        <a href="/projects/edit/{{ p.id }}/" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/projects/delete/{{ p.id }}/" class="btn btn-sm btn-danger">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

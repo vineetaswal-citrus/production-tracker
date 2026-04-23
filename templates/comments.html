@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Comments - {{ shot.shot_code }}</h2>
+
+<form method="POST">
+{% csrf_token %}
+<textarea name="message" class="form-control mb-2" placeholder="Write comment"></textarea>
+<button class="btn btn-primary">Post</button>
+</form>
+
+<hr>
+
+{% for c in comments %}
+<div class="card p-2 mb-2">
+    <strong>{{ c.user.username }}</strong><br>
+    {{ c.message }}<br>
+    <small>{{ c.created_at }}</small>
+</div>
+{% endfor %}
+
+{% endblock %}

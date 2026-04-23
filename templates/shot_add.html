@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Add Shot</h2>
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input name="shot_code" class="form-control mb-2" placeholder="Shot Code">
+
+<select name="project" class="form-control mb-2">
+{% for p in projects %}
+<option value="{{ p.id }}">{{ p.name }}</option>
+{% endfor %}
+</select>
+
+<select name="artist" class="form-control mb-2">
+{% for u in users %}
+<option value="{{ u.id }}">{{ u.username }}</option>
+{% endfor %}
+</select>
+
+<select name="status" class="form-control mb-2">
+<option value="pending">Pending</option>
+<option value="wip">WIP</option>
+<option value="review">Review</option>
+<option value="approved">Approved</option>
+<option value="rejected">Rejected</option>
+</select>
+
+<input type="number" name="priority" class="form-control mb-2" placeholder="Priority">
+<input type="date" name="due_date" class="form-control mb-2">
+
+<textarea name="notes" class="form-control mb-2" placeholder="Notes"></textarea>
+
+<input type="file" name="upload" class="form-control mb-2">
+
+<button class="btn btn-success">Save Shot</button>
+</form>
+
+{% endblock %}

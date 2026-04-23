@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Add Project</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<input name="name" class="form-control mb-2" placeholder="Project Name" required>
+<input name="client" class="form-control mb-2" placeholder="Client" required>
+<input type="date" name="start_date" class="form-control mb-2" required>
+<input type="date" name="due_date" class="form-control mb-2" required>
+
+<button class="btn btn-primary">Save</button>
+</form>
+
+{% endblock %}
